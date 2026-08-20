@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kda-bt16"
+version = "0.1.0"
+description = "Two-stage BT=16 Triton kernels for Kimi Delta Attention (KDA) forward"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "KDA-BT16 contributors" }]
+keywords = ["triton", "kda", "linear-attention", "ascend", "npu"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.1",
+    "triton>=3.0",
+]
+
+[project.optional-dependencies]
+npu = ["torch-npu", "triton-ascend"]
+# gold reference implementations (fused_recurrent_kda / chunk_kda) for tests + bench
+compare = ["fla @ git+https://github.com/fla-org/flash-linear-attention.git"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-x -q"

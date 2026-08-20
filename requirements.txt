@@ -1,0 +1,10 @@
+# Core deps (see pyproject.toml): pip install -e .
+torch>=2.1
+triton>=3.0
+
+# NPU (Ascend 910B, CANN 9.1.0; adapt versions to your stack)
+# torch-npu
+# triton-ascend
+
+# Optional: FLA main checkout for reference implementations used by tests/bench
+# git clone https://github.com/fla-org/flash-linear-attention.git  # set FLA_ROOT
